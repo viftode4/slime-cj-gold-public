@@ -7,7 +7,7 @@ def page(off,ln):
   for k in range(6):
     try: return json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={ln}',timeout=60))['rows']
     except urllib.error.HTTPError as e:
-      if e.code!=429: raise
+      if e.code not in (429,500,502,503,504): raise
       time.sleep(15*(k+1))
   raise RuntimeError('rate limited')
 row=None
@@ -45,7 +45,7 @@ print("TP",subprocess.run("git apply /w/test.patch",shell=True).returncode)
 r=subprocess.run(["python","-m","pytest","-x","-q","-rA"]+%r,capture_output=True,text=True)
 print(r.stdout[-3000:])
 '''%(files,))
-cmd=['docker','run','--rm','-v',w+':/w',f"starryzhang/sweb.eval.x86_64.{i.replace('__','_1776_')}",'bash','-lc','source /opt/miniconda3/bin/activate testbed 2>/dev/null; python /w/run.py']
+cmd=['docker','run','--rm','-v',w+':/w',f"starryzhang/sweb.eval.x86_64.{i.replace('__','_1776_').lower()}",'bash','-lc','source /opt/miniconda3/bin/activate testbed 2>/dev/null; python /w/run.py']
 p=subprocess.run(cmd,capture_output=True,text=True,timeout=1500)
 o=p.stdout+p.stderr;os.makedirs(H+"/logs",exist_ok=True);open(f"{H}/logs/{i}.{arm}.log","w").write(o);print(o[-2500:])
 passed=all(re.search(r'PASSED '+re.escape(t),o) for t in f2p)

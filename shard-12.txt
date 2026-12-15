@@ -1,0 +1,12 @@
+AgentOps-AI__agentops-983
+Azure-Samples__azure-search-openai-demo-2682
+beeware__briefcase-2302
+BerriAI__litellm-13675
+huggingface__datasets-7522
+Kinto__kinto-3572
+Lightning-AI__LitServe-548
+MechanicalSoup__MechanicalSoup-455
+PriorLabs__TabPFN-446
+python-pillow__Pillow-9083
+QuantEcon__QuantEcon.py-769
+sdv-dev__SDV-2573
