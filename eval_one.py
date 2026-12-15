@@ -1,9 +1,15 @@
 # usage: python3 -I eval_one.py ID ARM|gold  -> prints JSON {id,arm,applied,f2p_pass,...}
-import json,sys,re,os,subprocess,tempfile,urllib.request
+import json,sys,re,os,subprocess,tempfile,urllib.request,urllib.error
 H=os.path.dirname(os.path.abspath(__file__));i,arm=sys.argv[1],sys.argv[2]
 row=None
+BASE='https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full'
+def page(off,ln):
+  return json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={ln}',timeout=60))['rows']
 for off in range(0,1888,100):
-  for r in json.load(urllib.request.urlopen(f'https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full&offset={off}&length={min(100,1888-off)}',timeout=60))['rows']:
+  ln=min(100,1888-off)
+  try: rows=page(off,ln)
+  except urllib.error.HTTPError: rows=[x for k in range(off,off+ln) for x in page(k,1)]  # API 422 on offsets 900-949 for length>1
+  for r in rows:
     if r['row']['instance_id']==i: row=r['row'];break
   if row:break
 w=tempfile.mkdtemp(prefix='ev',dir='/tmp');os.chmod(w,0o777)
