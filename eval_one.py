@@ -1,15 +1,22 @@
 # usage: python3 -I eval_one.py ID ARM|gold  -> prints JSON {id,arm,applied,f2p_pass,...}
 import json,sys,re,os,subprocess,tempfile,urllib.request,urllib.error
 H=os.path.dirname(os.path.abspath(__file__));i,arm=sys.argv[1],sys.argv[2]
-ROWS=H+'/rows.json'  # pool rows snapshot (datasets-server API is rate-limited and returns 422 on offsets 900-949)
-if os.path.exists(ROWS): row=json.load(open(ROWS)).get(i)
-else:
-  row=None
-  BASE='https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full'
-  for off in range(0,1888,100):
-    for r in json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={min(100,1888-off)}',timeout=60))['rows']:
-      if r['row']['instance_id']==i: row=r['row'];break
-    if row:break
+import time
+BASE='https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full'
+def page(off,ln):
+  for k in range(6):
+    try: return json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={ln}',timeout=60))['rows']
+    except urllib.error.HTTPError as e:
+      if e.code!=429: raise
+      time.sleep(15*(k+1))
+  raise RuntimeError('rate limited')
+row=None
+for off in range(0,1888,100):
+  try: rows=page(off,min(100,1888-off))
+  except urllib.error.HTTPError: rows=[x for k in range(off,off+min(100,1888-off)) for x in page(k,1)]  # 422 for offsets 900-949 with length>1
+  for r in rows:
+    if r['row']['instance_id']==i: row=r['row'];break
+  if row:break
 w=tempfile.mkdtemp(prefix='ev',dir='/tmp');os.chmod(w,0o777)
 open(w+'/test.patch','w').write(row['test_patch'])
 if arm=='gold': open(w+'/model.patch','w').write(row['patch']);edits=None
