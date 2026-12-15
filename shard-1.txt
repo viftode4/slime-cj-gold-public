@@ -1,0 +1,10 @@
+beeware__briefcase-2302
+pypa__twine-1240
+python-attrs__attrs-1417
+patroni__patroni-3310
+pypa__pipenv-6380
+olofk__fusesoc-724
+Kinto__kinto-3572
+sdv-dev__SDV-2573
+scrapinghub__dateparser-1283
+python-pillow__Pillow-9083

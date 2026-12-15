@@ -1,0 +1,10 @@
+reflex-dev__reflex-4708
+python-babel__babel-1163
+lektor__lektor-1224
+pypsa__pypsa-1172
+AgentOps-AI__agentops-983
+pybamm-team__pybamm-4865
+lastmile-ai__mcp-agent-282
+Lightning-AI__LitServe-548
+Azure-Samples__azure-search-openai-demo-2682
+alandtse__alexa_media_player-2973

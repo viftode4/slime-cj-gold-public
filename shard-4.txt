@@ -1,0 +1,10 @@
+fsspec__filesystem_spec-1829
+Flexget__Flexget-4441
+dbt-labs__dbt-core-11645
+google__adk-python-547
+quantumlib__Cirq-7538
+ag2ai__faststream-2366
+gitpython-developers__GitPython-2035
+keras-team__keras-20824
+streamlink__streamlink-6397
+urllib3__urllib3-3601

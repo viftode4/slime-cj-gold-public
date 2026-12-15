@@ -1,0 +1,10 @@
+stanfordnlp__dspy-8340
+jlowin__fastmcp-677
+networkx__networkx-8105
+octodns__octodns-1298
+Unidata__MetPy-3881
+Aider-AI__aider-4269
+SYSTRAN__faster-whisper-1345
+huggingface__huggingface_hub-3271
+aiogram__aiogram-1665
+keon__algorithms-2130

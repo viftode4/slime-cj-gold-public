@@ -1,0 +1,10 @@
+huggingface__smolagents-285
+huggingface__datasets-7522
+magic-wormhole__magic-wormhole-659
+cloud-custodian__cloud-custodian-10255
+BerriAI__litellm-13675
+sooperset__mcp-atlassian-581
+shapely__shapely-2226
+albumentations-team__albumentations-2516
+apify__crawlee-python-1181
+kozea__weasyprint-2398
