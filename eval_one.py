@@ -2,8 +2,8 @@
 import json,sys,re,os,subprocess,tempfile,urllib.request
 H=os.path.dirname(os.path.abspath(__file__));i,arm=sys.argv[1],sys.argv[2]
 row=None
-for off in range(0,1900,100):
-  for r in json.load(urllib.request.urlopen(f'https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full&offset={off}&length=100',timeout=60))['rows']:
+for off in range(0,1888,100):
+  for r in json.load(urllib.request.urlopen(f'https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full&offset={off}&length={min(100,1888-off)}',timeout=60))['rows']:
     if r['row']['instance_id']==i: row=r['row'];break
   if row:break
 w=tempfile.mkdtemp(prefix='ev',dir='/tmp');os.chmod(w,0o777)
