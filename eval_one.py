@@ -2,7 +2,7 @@
 import json,sys,re,os,subprocess,tempfile,urllib.request
 H=os.path.dirname(os.path.abspath(__file__));i,arm=sys.argv[1],sys.argv[2]
 row=None
-for off in range(0,900,100):
+for off in range(0,1900,100):
   for r in json.load(urllib.request.urlopen(f'https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full&offset={off}&length=100',timeout=60))['rows']:
     if r['row']['instance_id']==i: row=r['row'];break
   if row:break
