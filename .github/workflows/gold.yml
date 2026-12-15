@@ -1,0 +1,17 @@
+name: gold
+on: {workflow_dispatch: {inputs: {ids: {description: 'space-separated ids', required: true}}}}
+jobs:
+  gold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: gold check
+        env: {IDS: "${{ inputs.ids }}"}
+        run: |
+          for i in $IDS; do
+            timeout 1500 python3 -I eval_one.py "$i" gold 2>&1 | tail -3 | tee -a gold.txt || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: gold, path: gold.txt, if-no-files-found: ignore}
