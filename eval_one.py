@@ -1,17 +1,15 @@
 # usage: python3 -I eval_one.py ID ARM|gold  -> prints JSON {id,arm,applied,f2p_pass,...}
 import json,sys,re,os,subprocess,tempfile,urllib.request,urllib.error
 H=os.path.dirname(os.path.abspath(__file__));i,arm=sys.argv[1],sys.argv[2]
-row=None
-BASE='https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full'
-def page(off,ln):
-  return json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={ln}',timeout=60))['rows']
-for off in range(0,1888,100):
-  ln=min(100,1888-off)
-  try: rows=page(off,ln)
-  except urllib.error.HTTPError: rows=[x for k in range(off,off+ln) for x in page(k,1)]  # API 422 on offsets 900-949 for length>1
-  for r in rows:
-    if r['row']['instance_id']==i: row=r['row'];break
-  if row:break
+ROWS=H+'/rows.json'  # pool rows snapshot (datasets-server API is rate-limited and returns 422 on offsets 900-949)
+if os.path.exists(ROWS): row=json.load(open(ROWS)).get(i)
+else:
+  row=None
+  BASE='https://datasets-server.huggingface.co/rows?dataset=SWE-bench-Live/SWE-bench-Live&config=default&split=full'
+  for off in range(0,1888,100):
+    for r in json.load(urllib.request.urlopen(f'{BASE}&offset={off}&length={min(100,1888-off)}',timeout=60))['rows']:
+      if r['row']['instance_id']==i: row=r['row'];break
+    if row:break
 w=tempfile.mkdtemp(prefix='ev',dir='/tmp');os.chmod(w,0o777)
 open(w+'/test.patch','w').write(row['test_patch'])
 if arm=='gold': open(w+'/model.patch','w').write(row['patch']);edits=None
